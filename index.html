@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bigode Grosso - Barbearia Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<base target="_blank">
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <img src="image.png" alt="Bigode Grosso" id="logo-img">
+                
+            </div>
+            <nav id="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#servicos" class="nav-link">Serviços</a></li>
+                    <li><a href="#equipe" class="nav-link">Equipe</a></li>
+                    <li><a href="#agendamento" class="nav-link">Agendar</a></li>
+                    <li><a href="#galeria" class="nav-link">Galeria</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                    <!-- Mobile Auth Buttons -->
+                    <li class="mobile-auth-item">
+                        <div class="mobile-auth-buttons" id="mobile-auth-buttons">
+                            <button class="btn btn-outline btn-mobile-auth" onclick="openModal('login-modal')">
+                                <i class="fas fa-user"></i> Entrar
+                            </button>
+                            <button class="btn btn-primary btn-mobile-auth" onclick="openModal('register-modal')">
+                                <i class="fas fa-user-plus"></i> Cadastrar
+                            </button>
+                        </div>
+                        <div class="mobile-user-menu hidden" id="mobile-user-menu">
+                            <div class="mobile-user-info">
+                                <span id="mobile-user-name" class="mobile-user-name"></span>
+                                <button id="mobile-btn-meus-agendamentos" class="btn btn-primary btn-mobile-auth" onclick="openMeusAgendamentos()">
+                                    <i class="fas fa-calendar-alt"></i> Meus Agendamentos
+                                </button>
+                                <button id="mobile-btn-dashboard" class="btn btn-primary btn-mobile-auth hidden" onclick="openDashboard()">
+                                    <i class="fas fa-chart-line"></i> Painel
+                                </button>
+                                <button class="btn btn-outline btn-mobile-auth" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt"></i> Sair
+                                </button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <div class="auth-buttons">
+                    <button id="btn-login" class="btn btn-outline" onclick="openModal('login-modal')">
+                        <i class="fas fa-user"></i> Entrar
+                    </button>
+                    <button id="btn-register" class="btn btn-primary" onclick="openModal('register-modal')">
+                        <i class="fas fa-user-plus"></i> Cadastrar
+                    </button>
+                    <div id="user-menu" class="user-menu hidden">
+                        <span id="user-name"></span>
+                        <button id="btn-meus-agendamentos" class="btn btn-primary" onclick="openMeusAgendamentos()">
+                            <i class="fas fa-calendar-alt"></i> Meus Agendamentos
+                        </button>
+                        <button id="btn-dashboard" class="btn btn-primary hidden" onclick="openDashboard()">
+                            <i class="fas fa-chart-line"></i> Painel
+                        </button>
+                        <button class="btn btn-outline" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </button>
+                    </div>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">BIGODE <span class="accent">GROSSO</span></h1>
+                <p class="hero-subtitle">A arte de cortar cabelo e modelar barbas com estilo e tradição</p>
+                <div class="hero-buttons">
+                    <a href="#agendamento" class="btn btn-primary btn-large">
+                        <i class="fas fa-calendar-check"></i> Agendar Horário
+                    </a>
+                    <a href="#servicos" class="btn btn-outline btn-large">
+                        <i class="fas fa-cut"></i> Nossos Serviços
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Anos de Experiência</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">5000+</span>
+                        <span class="stat-label">Clientes Satisfeitos</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Profissionais</span>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- Sobre Section -->
+        <section id="sobre" class="section sobre">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Sobre Nós</span>
+                    <h2 class="section-title">Tradição e <span class="accent">Modernidade</span></h2>
+                    <p class="section-subtitle">Desde 2009, a Bigode Grosso transforma homens em verdadeiros cavalheiros</p>
+                </div>
+                <div class="sobre-content">
+                    <div class="sobre-image">
+                        <div class="image-frame">
+                            <div class="image-placeholder">
+                                <i class="fas fa-store"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sobre-text">
+                        <h3>A Barbearia que Você Merece</h3>
+                        <p>Na <strong>Bigode Grosso</strong>, acreditamos que um bom corte de cabelo e uma barba bem feita são mais do que estética — são uma declaração de identidade. Nossa barbearia combina o charme clássico das barbearias tradicionais com técnicas modernas e produtos premium.</p>
+                        <p>Nossos profissionais são mestres em suas artes, treinados nas últimas tendências e técnicas de barbearia. Cada visita é uma experiência completa: desde a recepção calorosa até o toque final do navalha.</p>
+                        <div class="sobre-features">
+                            <div class="feature">
+                                <i class="fas fa-certificate"></i>
+                                <span>Profissionais Certificados</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-gem"></i>
+                                <span>Produtos Premium</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-wifi"></i>
+                                <span>Ambiente Conectado</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-mug-hot"></i>
+                                <span>Bebida de Cortesia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Serviços Section -->
+        <section id="servicos" class="section servicos">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Nossos Serviços</span>
+                    <h2 class="section-title">Serviços <span class="accent">Premium</span></h2>
+                    <p class="section-subtitle">Escolha o serviço ideal para o seu estilo</p>
+                </div>
+                <div class="servicos-grid">
+                    <div class="servico-card" data-servico="corte">
+                        <div class="servico-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h3>Corte de Cabelo</h3>
+                        <p>Corte masculino com técnicas modernas e clássicas, incluindo fade, undercut, pompadour e mais.</p>
+                        <div class="servico-price">R$ 45,00</div>
+                        <div class="servico-duration"><i class="fas fa-clock"></i> 30-45 min</div>
+                    </div>
+                    <div class="servico-card" data-servico="barba">
+                        <div class="servico-icon">
+                            <i class="fas fa-air-freshener"></i>
+                        </div>
+                        <h3>Barba</h3>
+                        <p>Modelagem completa da barba com toalha quente, óleos essenciais e acabamento perfeito.</p>
+                        <div class="servico-price">R$ 35,00</div>
+                        <div class="servico-duration"><i class="fas fa-clock"></i> 20-30 min</div>
+                    </div>
+                    <div class="servico-card" data-servico="sombrancelhas">
+                        <div class="servico-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Sombrancelhas</h3>
+                        <p>Design e modelagem de sobrancelhas masculinas para um olhar mais expressivo e alinhado.</p>
+                        <div class="servico-price">R$ 20,00</div>
+                        <div class="servico-duration"><i class="fas fa-clock"></i> 15 min</div>
+                    </div>
+                    <div class="servico-card" data-servico="progressiva">
+                        <div class="servico-icon">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <h3>Progressiva</h3>
+                        <p>Alisamento capilar progressivo com produtos de alta qualidade para um cabelo liso e natural.</p>
+                        <div class="servico-price">R$ 120,00</div>
+                        <div class="servico-duration"><i class="fas fa-clock"></i> 90-120 min</div>
+                    </div>
+                    <div class="servico-card" data-servico="luzes">
+                        <div class="servico-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <h3>Luzes</h3>
+                        <p>Mechas e luzes masculinas para um visual moderno e iluminado, com técnicas profissionais.</p>
+                        <div class="servico-price">R$ 80,00</div>
+                        <div class="servico-duration"><i class="fas fa-clock"></i> 60-90 min</div>
+                    </div>
+                    <div class="servico-card" data-servico="combo">
+                        <div class="servico-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Combo Completo</h3>
+                        <p>Corte + Barba + Sombrancelhas. O pacote completo para você sair pronto para qualquer ocasião.</p>
+                        <div class="servico-price">R$ 90,00</div>
+                        <div class="servico-duration"><i class="fas fa-clock"></i> 60-75 min</div>
+                        <div class="servico-badge">Mais Popular</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Equipe Section -->
+        <section id="equipe" class="section equipe">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Nossa Equipe</span>
+                    <h2 class="section-title">Os <span class="accent">Mestres</span></h2>
+                    <p class="section-subtitle">Conheça os profissionais que vão transformar seu visual</p>
+                </div>
+                <div class="equipe-grid">
+                    <div class="barbeiro-card" data-barbeiro="carlos">
+                        <div class="barbeiro-image">
+                            <div class=>
+                                <i><img src="vadim.png"></i>
+                            </div>
+                        </div>
+                        <h3>Valdemar</h3>
+                        <span class="barbeiro-role">Barbeiro</span>
+                        <p>Especialista em cortes clássicos e barbas tradicionais. 15 anos de experiência.</p>
+                        <div class="barbeiro-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0</span>
+                        </div>
+                    </div>
+                    <div class="barbeiro-card" data-barbeiro="Cristiano">
+                        <div class="barbeiro-image">
+                            <div class=>
+                                <i><img src="Crist.png"></i>
+                            </div>
+                        </div>
+                        <h3>Cristiano</h3>
+                        <span class="barbeiro-role">Barbeiro</span>
+                        <p>Rei do fade e cortes modernos. Atualizado nas últimas tendências do mundo da barbearia.</p>
+                        <div class="barbeiro-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0</span>
+                        </div>
+                    </div>
+                    <div class="barbeiro-card" data-barbeiro="andre">
+                        <div class="barbeiro-image">
+                            <div class=>
+                                <i><img src="popó.png"></i>
+                            </div>
+                        </div>
+                        <h3>Popó</h3>
+                        <span class="barbeiro-role">Barbeiro</span>
+                        <p>Mestre no degradê e cortes modernos. Sempre informado nas modas de corte de cabelo.</p>
+                        <div class="barbeiro-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.9</span>
+                        </div>
+                    </div>
+                    <div class="barbeiro-card" data-barbeiro="pedro">
+                        <div class="barbeiro-image">
+                            <div class=>
+                                <i><img src="Adelson.png"></i>
+                            </div>
+                        </div>
+                        <h3>Adelson</h3>
+                        <span class="barbeiro-role">Barbeiro</span>
+                        <p>Barbeiro com habilidades impressionantes. Especialista em cortes.</p>
+                        <div class="barbeiro-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Agendamento Section -->
+        <section id="agendamento" class="section agendamento">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Agendamento</span>
+                    <h2 class="section-title">Agende seu <span class="accent">Horário</span></h2>
+                    <p class="section-subtitle">Escolha o serviço, profissional, data e horário</p>
+                </div>
+                <div class="agendamento-container">
+                    <div class="agendamento-steps">
+                        <div class="step active" id="step-1">
+                            <div class="step-number">1</div>
+                            <span>Serviço</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" id="step-2">
+                            <div class="step-number">2</div>
+                            <span>Profissional</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" id="step-3">
+                            <div class="step-number">3</div>
+                            <span>Data/Hora</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" id="step-4">
+                            <div class="step-number">4</div>
+                            <span>Confirmar</span>
+                        </div>
+                    </div>
+
+                    <div class="agendamento-form-container">
+                        <!-- Step 1: Serviço -->
+                        <div class="form-step active" id="form-step-1">
+                            <h3>Escolha o Serviço</h3>
+                            <div class="servicos-select">
+                                <div class="servico-option" data-servico="corte" data-preco="45" data-duracao="30">
+                                    <i class="fas fa-cut"></i>
+                                    <div class="servico-info">
+                                        <span class="servico-nome">Corte de Cabelo</span>
+                                        <span class="servico-preco">R$ 45,00</span>
+                                    </div>
+                                </div>
+                                <div class="servico-option" data-servico="barba" data-preco="35" data-duracao="20">
+                                    <i class="fas fa-air-freshener"></i>
+                                    <div class="servico-info">
+                                        <span class="servico-nome">Barba</span>
+                                        <span class="servico-preco">R$ 35,00</span>
+                                    </div>
+                                </div>
+                                <div class="servico-option" data-servico="sombrancelhas" data-preco="20" data-duracao="15">
+                                    <i class="fas fa-eye"></i>
+                                    <div class="servico-info">
+                                        <span class="servico-nome">Sombrancelhas</span>
+                                        <span class="servico-preco">R$ 20,00</span>
+                                    </div>
+                                </div>
+                                <div class="servico-option" data-servico="progressiva" data-preco="120" data-duracao="90">
+                                    <i class="fas fa-wind"></i>
+                                    <div class="servico-info">
+                                        <span class="servico-nome">Progressiva</span>
+                                        <span class="servico-preco">R$ 120,00</span>
+                                    </div>
+                                </div>
+                                <div class="servico-option" data-servico="luzes" data-preco="80" data-duracao="60">
+                                    <i class="fas fa-sun"></i>
+                                    <div class="servico-info">
+                                        <span class="servico-nome">Luzes</span>
+                                        <span class="servico-preco">R$ 80,00</span>
+                                    </div>
+                                </div>
+                                <div class="servico-option" data-servico="combo" data-preco="90" data-duracao="60">
+                                    <i class="fas fa-star"></i>
+                                    <div class="servico-info">
+                                        <span class="servico-nome">Combo Completo</span>
+                                        <span class="servico-preco">R$ 90,00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-next" onclick="nextStep(1)" disabled>
+                                Próximo <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Step 2: Profissional -->
+                        <div class="form-step" id="form-step-2">
+                            <h3>Escolha o Profissional</h3>
+                            <div class="profissionais-select">
+                                <div class="profissional-option" data-barbeiro="carlos">
+                                    <div class="profissional-avatar">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <div class="profissional-info">
+                                        <span class="profissional-nome">Vadim</span>
+                                        <span class="profissional-role">Barbeiro</span>
+                                    </div>
+                                </div>
+                                <div class="profissional-option" data-barbeiro="marcos">
+                                    <div class="profissional-avatar">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <div class="profissional-info">
+                                        <span class="profissional-nome">Cristiano</span>
+                                        <span class="profissional-role">Barbeiro</span>
+                                    </div>
+                                </div>
+                                <div class="profissional-option" data-barbeiro="andre">
+                                    <div class="profissional-avatar">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <div class="profissional-info">
+                                        <span class="profissional-nome">Popó</span>
+                                        <span class="profissional-role">Barbeiro</span>
+                                    </div>
+                                </div>
+                                <div class="profissional-option" data-barbeiro="pedro">
+                                    <div class="profissional-avatar">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <div class="profissional-info">
+                                        <span class="profissional-nome">Adelson</span>
+                                        <span class="profissional-role">Barbeiro</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-buttons">
+                                <button class="btn btn-outline" onclick="prevStep(2)">
+                                    <i class="fas fa-arrow-left"></i> Voltar
+                                </button>
+                                <button class="btn btn-primary btn-next" onclick="nextStep(2)" disabled>
+                                    Próximo <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Data e Hora -->
+                        <div class="form-step" id="form-step-3">
+                            <h3>Escolha Data e Horário</h3>
+                            <div class="calendar-container">
+                                <div class="calendar-header">
+                                    <button class="btn-calendar-nav" onclick="changeMonth(-1)">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <span id="calendar-month-year"></span>
+                                    <button class="btn-calendar-nav" onclick="changeMonth(1)">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                                <div class="calendar-weekdays">
+                                    <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span>
+                                    <span>Qui</span><span>Sex</span><span>Sáb</span>
+                                </div>
+                                <div class="calendar-days" id="calendar-days"></div>
+                            </div>
+                            <div class="horarios-container" id="horarios-container">
+                                <h4>Horários Disponíveis</h4>
+                                <div class="horarios-grid" id="horarios-grid"></div>
+                            </div>
+                            <div class="form-buttons">
+                                <button class="btn btn-outline" onclick="prevStep(3)">
+                                    <i class="fas fa-arrow-left"></i> Voltar
+                                </button>
+                                <button class="btn btn-primary btn-next" onclick="nextStep(3)" disabled>
+                                    Próximo <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Confirmação -->
+                        <div class="form-step" id="form-step-4">
+                            <h3>Confirmar Agendamento</h3>
+                            <div class="resumo-agendamento">
+                                <div class="resumo-item">
+                                    <span class="resumo-label">Serviço:</span>
+                                    <span class="resumo-value" id="resumo-servico"></span>
+                                </div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">Profissional:</span>
+                                    <span class="resumo-value" id="resumo-profissional"></span>
+                                </div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">Data:</span>
+                                    <span class="resumo-value" id="resumo-data"></span>
+                                </div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">Horário:</span>
+                                    <span class="resumo-value" id="resumo-horario"></span>
+                                </div>
+                                <div class="resumo-item resumo-total">
+                                    <span class="resumo-label">Valor Total:</span>
+                                    <span class="resumo-value" id="resumo-valor"></span>
+                                </div>
+                            </div>
+                            <div class="form-buttons">
+                                <button class="btn btn-outline" onclick="prevStep(4)">
+                                    <i class="fas fa-arrow-left"></i> Voltar
+                                </button>
+                                <button class="btn btn-primary btn-confirm" onclick="confirmarAgendamento()">
+                                    <i class="fas fa-check"></i> Confirmar Agendamento
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeria Section -->
+        <section id="galeria" class="section galeria">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Galeria</span>
+                    <h2 class="section-title">Nossos <span class="accent">Trabalhos</span></h2>
+                    <p class="section-subtitle">Veja alguns dos nossos melhores cortes e barbas</p>
+                </div>
+                <div class="galeria-grid">
+                    <div class="galeria-item">
+                        <div class="image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <span>Corte Fade Moderno</span>
+                        </div>
+                    </div>
+                    <div class="galeria-item">
+                        <div class="image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <span>Barba Modelada</span>
+                        </div>
+                    </div>
+                    <div class="galeria-item">
+                        <div class="image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <span>Corte Clássico</span>
+                        </div>
+                    </div>
+                    <div class="galeria-item">
+                        <div class="image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <span>Luzes Masculinas</span>
+                        </div>
+                    </div>
+                    <div class="galeria-item">
+                        <div class="image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <span>Combo Completo</span>
+                        </div>
+                    </div>
+                    <div class="galeria-item">
+                        <div class="image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <span>Design de Sobrancelhas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato Section -->
+        <section id="contato" class="section contato">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Contato</span>
+                    <h2 class="section-title">Fale <span class="accent">Conosco</span></h2>
+                    <p class="section-subtitle">Estamos prontos para atender você</p>
+                </div>
+                <div class="contato-content">
+                    <div class="contato-info">
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Endereço</h4>
+                                <p>SH Ponte de Terra - Pte. Alta Norte (Gama), Brasília - DF, 72427-010</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Telefone</h4>
+                                <p>(61) 99436-1082 </p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>contato@bigodegrosso.com.br</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Horário de Funcionamento</h4>
+                                <p>Segunda a Sábado: 09h - 20h<br>Domingo: 10h - 16h</p>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/bigode_grosso_pontealta?igshid=MmU2YjMzNjRlOQ%3D%3D" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/5561994361082?text=Olá,%20gostaria%20de%20agendar%20um%20horário%20na%20barbearia!" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                            
+                        </div>
+                    </div>
+                    <div class="contato-form-wrapper">
+                        <form class="contato-form" id="contato-form">
+                            <div class="form-group">
+                                <label for="nome-contato">Nome</label>
+                                <input type="text" id="nome-contato" required placeholder="Seu nome completo">
+                            </div>
+                            <div class="form-group">
+                                <label for="email-contato">Email</label>
+                                <input type="email" id="email-contato" required placeholder="seu@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="telefone-contato">Telefone</label>
+                                <input type="tel" id="telefone-contato" required placeholder="(11) 99999-9999">
+                            </div>
+                            <div class="form-group">
+                                <label for="mensagem-contato">Mensagem</label>
+                                <textarea id="mensagem-contato" rows="5" required placeholder="Como podemos ajudar?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-text">BIGODE <span class="accent">GROSSO</span></span>
+                    </div>
+                    <p>A barbearia que transforma homens em verdadeiros cavalheiros desde 2009.</p>
+                    <div class="footer-social">
+                        
+                         <a href="https://www.instagram.com/bigode_grosso_pontealta?igshid=MmU2YjMzNjRlOQ%3D%3D" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/5561994361082?text=Olá,%20gostaria%20de%20agendar%20um%20horário%20na%20barbearia!" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#equipe">Equipe</a></li>
+                        <li><a href="#agendamento">Agendar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Serviços</h4>
+                    <ul>
+                        <li><a href="#servicos">Corte de Cabelo</a></li>
+                        <li><a href="#servicos">Barba</a></li>
+                        <li><a href="#servicos">Sombrancelhas</a></li>
+                        <li><a href="#servicos">Progressiva</a></li>
+                        <li><a href="#servicos">Luzes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-map-marker-alt"></i>SH Ponte de Terra - Pte. Alta Norte (Gama)</p>
+                    <p><i class="fas fa-phone"></i> (61) 99436-1082</p>
+                    <p><i class="fas fa-envelope"></i> contato@bigodegrosso.com.br</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Bigode Grosso Barbearia. Todos os direitos reservados.</p>
+                <p>Desenvolvido por Lopes061k</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user"></i> Login</h2>
+                <button class="modal-close" onclick="closeModal('login-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required placeholder="seu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-senha">Senha</label>
+                        <input type="password" id="login-senha" required placeholder="Sua senha">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-sign-in-alt"></i> Entrar
+                    </button>
+                </form>
+                <div class="modal-footer">
+                    <p>Não tem conta? <a href="#" onclick="switchModal('login-modal', 'register-modal')">Cadastre-se</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Cadastro</h2>
+                <button class="modal-close" onclick="closeModal('register-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-nome">Nome Completo</label>
+                        <input type="text" id="reg-nome" required placeholder="Seu nome completo">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" required placeholder="seu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-telefone">Telefone</label>
+                        <input type="tel" id="reg-telefone" required placeholder="(11) 99999-9999">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-senha">Senha</label>
+                        <input type="password" id="reg-senha" required placeholder="Mínimo 6 caracteres">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-confirma-senha">Confirmar Senha</label>
+                        <input type="password" id="reg-confirma-senha" required placeholder="Confirme sua senha">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-user-plus"></i> Cadastrar
+                    </button>
+                </form>
+                <div class="modal-footer">
+                    <p>Já tem conta? <a href="#" onclick="switchModal('register-modal', 'login-modal')">Entrar</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Modal -->
+    <div class="modal modal-large" id="dashboard-modal">
+        <div class="modal-content dashboard-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-line"></i> Painel de Controle</h2>
+                <button class="modal-close" onclick="closeModal('dashboard-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="dashboard-tabs">
+                    <button class="dashboard-tab active" data-tab="agendamentos" onclick="switchTab('agendamentos')">
+                        <i class="fas fa-calendar-alt"></i> Agendamentos
+                    </button>
+                    <button class="dashboard-tab" data-tab="relatorios" onclick="switchTab('relatorios')">
+                        <i class="fas fa-chart-bar"></i> Relatórios
+                    </button>
+                    <button class="dashboard-tab" data-tab="clientes" onclick="switchTab('clientes')">
+                        <i class="fas fa-users"></i> Clientes
+                    </button>
+                    <button class="dashboard-tab" data-tab="financeiro" onclick="switchTab('financeiro')">
+                        <i class="fas fa-dollar-sign"></i> Financeiro
+                    </button>
+                </div>
+
+                <div class="dashboard-content-area">
+                    <!-- Agendamentos Tab -->
+                    <div class="tab-content active" id="tab-agendamentos">
+                        <div class="dashboard-filters">
+                            <div class="filter-group">
+                                <label>Data:</label>
+                                <input type="date" id="filter-data" onchange="filterAgendamentos()">
+                            </div>
+                            <div class="filter-group">
+                                <label>Profissional:</label>
+                                <select id="filter-profissional" onchange="filterAgendamentos()">
+                                    <option value="">Todos</option>
+                                    <option value="carlos">Valdemar</option>
+                                    <option value="marcos">Cristiano</option>
+                                    <option value="andre">Popó</option>
+                                    <option value="pedro">Adelson</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Status:</label>
+                                <select id="filter-status" onchange="filterAgendamentos()">
+                                    <option value="">Todos</option>
+                                    <option value="pendente">Pendente</option>
+                                    <option value="confirmado">Confirmado</option>
+                                    <option value="concluido">Concluído</option>
+                                    <option value="cancelado">Cancelado</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="agendamentos-table-container">
+                            <table class="agendamentos-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cliente</th>
+                                        <th>Serviço</th>
+                                        <th>Profissional</th>
+                                        <th>Data</th>
+                                        <th>Horário</th>
+                                        <th>Valor</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="agendamentos-tbody"></tbody>
+                            </table>
+                        </div>
+                        <div class="dashboard-summary">
+                            <div class="summary-card">
+                                <i class="fas fa-calendar-check"></i>
+                                <div>
+                                    <span class="summary-number" id="total-agendamentos">0</span>
+                                    <span class="summary-label">Total Agendamentos</span>
+                                </div>
+                            </div>
+                            <div class="summary-card">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <span class="summary-number" id="agendamentos-hoje">0</span>
+                                    <span class="summary-label">Agendamentos Hoje</span>
+                                </div>
+                            </div>
+                            <div class="summary-card">
+                                <i class="fas fa-dollar-sign"></i>
+                                <div>
+                                    <span class="summary-number" id="receita-hoje">R$ 0,00</span>
+                                    <span class="summary-label">Receita Hoje</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Relatórios Tab -->
+                    <div class="tab-content" id="tab-relatorios">
+                        <div class="relatorios-grid">
+                            <div class="relatorio-card">
+                                <h3><i class="fas fa-chart-pie"></i> Serviços Mais Agendados</h3>
+                                <div class="chart-container" id="chart-servicos"></div>
+                            </div>
+                            <div class="relatorio-card">
+                                <h3><i class="fas fa-chart-bar"></i> Agendamentos por Profissional</h3>
+                                <div class="chart-container" id="chart-profissionais"></div>
+                            </div>
+                            <div class="relatorio-card">
+                                <h3><i class="fas fa-calendar-week"></i> Agendamentos por Dia da Semana</h3>
+                                <div class="chart-container" id="chart-semana"></div>
+                            </div>
+                            <div class="relatorio-card">
+                                <h3><i class="fas fa-trending-up"></i> Evolução Mensal</h3>
+                                <div class="chart-container" id="chart-mensal"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clientes Tab -->
+                    <div class="tab-content" id="tab-clientes">
+                        <div class="clientes-table-container">
+                            <table class="clientes-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Email</th>
+                                        <th>Telefone</th>
+                                        <th>Total Agendamentos</th>
+                                        <th>Última Visita</th>
+                                        <th>Valor Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="clientes-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Financeiro Tab -->
+                    <div class="tab-content" id="tab-financeiro">
+                        <div class="financeiro-filters">
+                            <div class="filter-group">
+                                <label>Período:</label>
+                                <select id="periodo-financeiro" onchange="updateFinanceiro()">
+                                    <option value="hoje">Hoje</option>
+                                    <option value="semana">Esta Semana</option>
+                                    <option value="mes">Este Mês</option>
+                                    <option value="ano">Este Ano</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="financeiro-resumo">
+                            <div class="financeiro-card">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <div>
+                                    <span class="financeiro-number" id="total-receita">R$ 0,00</span>
+                                    <span class="financeiro-label">Receita Total</span>
+                                </div>
+                            </div>
+                            <div class="financeiro-card">
+                                <i class="fas fa-cut"></i>
+                                <div>
+                                    <span class="financeiro-number" id="total-servicos">0</span>
+                                    <span class="financeiro-label">Serviços Realizados</span>
+                                </div>
+                            </div>
+                            <div class="financeiro-card">
+                                <i class="fas fa-user"></i>
+                                <div>
+                                    <span class="financeiro-number" id="ticket-medio">R$ 0,00</span>
+                                    <span class="financeiro-label">Ticket Médio</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lucro-por-profissional">
+                            <h3><i class="fas fa-users"></i> Lucro por Profissional</h3>
+                            <div class="profissional-lucro-list" id="profissional-lucro-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <script src="app.js"></script>
+
+    <!-- Meus Agendamentos Modal -->
+    <div class="modal" id="meus-agendamentos-modal">
+        <div class="modal-content meus-agendamentos-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-calendar-alt"></i> Meus Agendamentos</h2>
+                <button class="modal-close" onclick="closeModal('meus-agendamentos-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="meus-agendamentos-lista" class="meus-agendamentos-lista">
+                    <!-- Agendamentos serão renderizados aqui -->
+                </div>
+                <div id="meus-agendamentos-vazio" class="meus-agendamentos-vazio hidden">
+                    <i class="fas fa-calendar-times"></i>
+                    <p>Você não tem agendamentos ainda.</p>
+                    <a href="#agendamento" class="btn btn-primary" onclick="closeModal('meus-agendamentos-modal')">
+                        <i class="fas fa-calendar-plus"></i> Agendar Agora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
